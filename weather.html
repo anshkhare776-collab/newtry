@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="weatherstyle.css">
+</head>
+<body>
+    <div class="card">
+        <div class="search">
+            <input type="text" placeholder="city name" spellcheck="false">
+            <button><img src="images/search.png" alt=""></button>
+        </div>
+        <div class="error">
+            <h2>Invalid City Name</h2>
+        </div>
+        <div class="weather">
+            <img src="images/clear.png" alt="" class="weatherimg">
+            <h1 class="temp">22°C</h1>
+            <h2 class="city">Indore</h2>
+            <div class="details">
+                <div class="col">
+                    <img src="images/humidity.png" alt="">
+                    <div>
+                        <p class="Humidity">humidity</p>
+                        <p class="humidityper">50%</p>
+                    </div>
+                </div>
+                <div class="col">
+                    <img src="images/wind.png" alt="">
+                    <div>
+                        <p class="Wind">Wind</p>
+                        <p class="windspeed">15km/hr</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+    </div>
+
+    <script>
+        const searchbox = document.querySelector(".search input");
+        const searchbtn = document.querySelector(".search button");
+        const apikey = "768652b2477d297e402afe2d555115fa";
+        const wicon = document.querySelector(".weatherimg");
+        // const apiurl = "https://api.openweathermap.org/data/2.5/weather?units=metric&q=bangalore";
+        const apiurl = "https://api.openweathermap.org/data/2.5/weather?units=metric&q=";
+        async function weathercall(city)
+        {
+            const response = await fetch(apiurl + city + `&appid=${apikey}`);
+
+            if(response.status = 404)
+            {
+                document.querySelector(".error").style.display = "block";
+                document.querySelector(".weather").style.display = "none";
+            }
+
+            var data = await response.json();
+            console.log(data);
+            
+            document.querySelector(".temp").innerHTML = Math.round(data.main.temp)+ "°C";
+            document.querySelector(".city").innerHTML = data.name;
+            document.querySelector(".windspeed").innerHTML = data.wind.speed + "km/hr";
+            document.querySelector(".humidityper").innerHTML = data.main.humidity + "%";
+            if(data.weather[0].main == "Clouds")
+        {
+            wicon.src = "images/clouds.png";
+        }
+        else if(data.weather[0].main == "Rain")
+        {
+            wicon.src = "images/rain.png";
+        }
+        else if(data.weather[0].main == "Clear")
+        {
+            wicon.src = "images/clear.png";
+        }
+        else if(data.weather[0].main == "Drizzle")
+        {
+            wicon.src = "images/drizzle.png";
+        }
+        else if(data.weather[0].main == "Haze")
+        {
+            wicon.src = "images/drizzle.png";
+        }
+        else if(data.weather[0].main == "Mist")
+        {
+            wicon.src = "images/mist.png";
+        }
+        else 
+        {
+            wicon.src = "images/clouds.png";
+        }
+
+        document.querySelector(".weather").style.display = "block";
+        document.querySelector(".error").style.display = "none";
+
+        }
+        searchbtn.addEventListener("click", ()=>
+        {
+               weathercall(searchbox.value);
+        })
+
+        
+
+        // weathercall();
+    </script>
+</body>
+</html>
